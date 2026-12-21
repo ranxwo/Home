@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หน้าหลักหมู่บ้าน</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F766E">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px 'Noto Sans Thai',system-ui,sans-serif;background:#F0FDFA;color:#134E4A;min-height:100vh}
+.hd{background:#0F766E;color:#fff;padding:22px 18px 28px;text-align:center}
+.hd h1{margin:0;font-size:30px;font-weight:500;line-height:1.3}.hd p{margin:4px 0 0;font-size:15px;opacity:.95}
+.w{max-width:560px;margin:-16px auto 0;padding:0 14px 30px}
+a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff;border-radius:20px;padding:18px 16px;margin-bottom:14px;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+a.card .ic{font-size:44px;line-height:1}.card b{display:block;font-size:22px;font-weight:500;line-height:1.3}.card small{font-size:15px;opacity:.95}
+h3{margin:22px 4px 8px;font-size:17px;font-weight:500}
+a.lk{display:block;background:#fff;border:1px solid #99F6E4;border-radius:14px;padding:12px 14px;margin-bottom:8px;color:#134E4A;text-decoration:none}
+.ft{text-align:center;font-size:13px;color:#5F8F8B;margin-top:22px}
+</style></head><body>
+<div class="hd"><h1 id="t">หน้าหลักหมู่บ้าน</h1><p id="s"></p></div>
+<div class="w" id="B"></div>
+<script>
+const C=window.HOME||{},esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const v=C.village?'บ้าน'+C.village:'หน้าหลักหมู่บ้าน';
+document.title=v;
+document.getElementById('t').textContent=v;
+document.getElementById('s').textContent=[C.moo?'หมู่ '+C.moo:'',C.address||''].filter(Boolean).join(' ');
+const apps=C.apps||[],links=C.links||[];
+document.getElementById('B').innerHTML=
+ apps.map(a=>`<a class="card" style="background:${esc(a.color||'#0F766E')}" href="${esc(a.url)}"><span class="ic">${esc(a.icon||'📌')}</span><span><b>${esc(a.name)}</b><small>${esc(a.desc||'')}</small></span></a>`).join('')+
+ (links.length?'<h3>สำหรับลูกบ้าน</h3>'+links.map(l=>`<a class="lk" href="${esc(l.url)}">${esc(l.icon||'👉')} ${esc(l.name)}</a>`).join(''):'')+
+ '<div class="ft">เพิ่มหรือแก้ปุ่มได้ที่ไฟล์ config.js</div>';
+</script></body></html>
