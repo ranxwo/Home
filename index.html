@@ -24,7 +24,7 @@ a.lk{display:block;background:#fff;border:1px solid #99F6E4;border-radius:14px;p
 <div class="w" id="B"></div>
 <script>
 const C=window.HOME||{},esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const v=C.village?'บ้าน'+C.village:'หน้าหลักหมู่บ้าน';
+const v=C.village?'หมู่บ้าน'+C.village:'หน้าหลักหมู่บ้าน';
 document.title=v;
 document.getElementById('t').textContent=v;
 document.getElementById('s').textContent=[C.moo?'หมู่ '+C.moo:'',C.address||''].filter(Boolean).join(' ');
