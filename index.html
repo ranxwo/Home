@@ -2,7 +2,7 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>หน้าหลักหมู่บ้าน</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0F766E">
@@ -10,32 +10,63 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 *{box-sizing:border-box}
-body{margin:0;font:16px 'Noto Sans Thai',system-ui,sans-serif;background:#F0FDFA;color:#134E4A;min-height:100vh}
-.hd{background:#0F766E;color:#fff;padding:12px 18px 14px;text-align:center}
-.hd h1{margin:0;font-size:26px;font-weight:500;line-height:1.3}.hd p{margin:4px 0 0;font-size:15px;opacity:.95}
-.w{max-width:560px;margin:0 auto;padding:6px 14px 16px}
-h3{margin:10px 4px 8px;font-size:17px;font-weight:500}
-.w h3:first-child{margin-top:4px}
-a.btn{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:18px;padding:10px 12px 10px;margin-bottom:14px;box-shadow:0 5px 0 var(--d),0 7px 10px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}
-a.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
-a.btn:focus-visible{outline:4px solid #FACC15;outline-offset:3px}
-.tp{display:flex;align-items:center;gap:14px}.ic{font-size:34px;line-height:1}
-.btn b{display:block;font-size:19px;font-weight:500;line-height:1.35}.btn small{display:block;font-size:14px}
-.go{display:block;margin-top:8px;background:#fff;color:#111;border-radius:10px;padding:7px;text-align:center;font-size:18px;font-weight:500}
+body{margin:0;font:16px 'Noto Sans Thai',system-ui,sans-serif;background:linear-gradient(#E0F2FE,#F0FDFA 40%);color:#134E4A;min-height:100vh}
+.hero{position:relative;max-width:640px;margin:0 auto;border-radius:0 0 28px 28px;height:230px;overflow:hidden;background:#BAE6FD}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.ttl{position:absolute;top:10px;left:0;right:0;text-align:center;color:#0C4A6E;text-shadow:0 2px 0 rgba(255,255,255,.85),0 0 10px rgba(255,255,255,.9)}
+.ttl h1{margin:0;font-size:25px;font-weight:700;line-height:1.3}.ttl p{margin:0;font-size:14px;font-weight:500}
+.sign{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:linear-gradient(#A0622D,#7A4520);color:#FFF7ED;border:3px solid #5B3315;border-radius:10px;padding:6px 18px;text-align:center;box-shadow:0 4px 8px rgba(0,0,0,.35);white-space:nowrap}
+.sign b{display:block;font-size:21px;font-weight:700;line-height:1.25}.sign small{font-size:12px}
+.sign:before,.sign:after{content:"";position:absolute;bottom:-14px;width:7px;height:14px;background:#5B3315}.sign:before{left:22px}.sign:after{right:22px}
+.w{max-width:560px;margin:0 auto;padding:6px 14px 18px}
+h3{margin:10px 4px 8px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}h3:before{content:"";width:5px;height:18px;border-radius:3px;background:#0F766E}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+a.t{display:block;text-decoration:none;color:#134E4A;background:#fff;border-radius:18px;padding:12px 10px 10px;text-align:center;border:1px solid #CCFBF1;box-shadow:0 5px 0 var(--d),0 8px 12px rgba(0,0,0,.14);-webkit-tap-highlight-color:transparent;margin-bottom:6px}
+a.t:active{transform:translateY(4px);box-shadow:0 1px 0 var(--d)}
+a.t:focus-visible{outline:4px solid #FACC15;outline-offset:3px}
+.ib{width:60px;height:60px;margin:0 auto 6px;border-radius:16px;background:linear-gradient(145deg,var(--c),var(--d));display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.t b{display:block;font-size:17px;font-weight:700;line-height:1.3}.t small{display:block;font-size:12.5px;color:#4B6F6B;min-height:2.6em;line-height:1.3}
+.go{display:block;margin-top:6px;background:var(--c);color:#fff;border-radius:10px;padding:6px;font-size:16px;font-weight:500}
+a.t.wide{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px}.wide .ib{margin:0;flex:none}.wide .tx{flex:1;min-width:0}.wide small{min-height:0}.wide .go{margin:0;padding:8px 12px;flex:none}
+.ft{text-align:center;font-size:12px;color:#5F8F8B;margin-top:4px}
+@media(min-width:700px){.ttl h1{font-size:34px}.sign b{font-size:26px}}
 </style></head><body>
-<div class="hd"><h1 id="t">หน้าหลักหมู่บ้าน</h1><p id="s"></p></div>
+<div class="hero">
+<svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#E0F2FE"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93B8D0"/><stop offset="1" stop-color="#6FA58F"/></linearGradient></defs>
+<rect width="400" height="230" fill="url(#sk)"/>
+<ellipse cx="70" cy="70" rx="38" ry="9" fill="#fff" opacity=".85"/><ellipse cx="100" cy="64" rx="24" ry="8" fill="#fff" opacity=".85"/>
+<ellipse cx="320" cy="48" rx="34" ry="8" fill="#fff" opacity=".8"/>
+<path d="M0 150 L60 112 L120 104 L150 90 L300 88 L340 100 L400 120 L400 170 L0 170Z" fill="url(#mt)"/>
+<path d="M150 90 L300 88 L340 100 L120 104Z" fill="#8DB4C9" opacity=".6"/>
+<path d="M0 165 Q100 140 200 158 T400 150 L400 230 L0 230Z" fill="#4ADE80"/>
+<path d="M0 185 Q120 165 230 182 T400 175 L400 230 L0 230Z" fill="#22C55E"/>
+<path d="M0 210 Q150 195 400 208 L400 230 L0 230Z" fill="#16A34A"/>
+<defs><g id="tr"><rect x="-2" y="0" width="4" height="12" fill="#7C4A21"/><circle cx="0" cy="-4" r="11" fill="#15803D"/><circle cx="-6" cy="2" r="8" fill="#16A34A"/><circle cx="6" cy="2" r="8" fill="#166534"/></g></defs>
+<use href="#tr" transform="translate(28 160)"/><use href="#tr" transform="translate(60 168) scale(.8)"/><use href="#tr" transform="translate(372 158) scale(1.1)"/><use href="#tr" transform="translate(340 166) scale(.85)"/><use href="#tr" transform="translate(215 150) scale(.7)"/>
+<defs><g id="hs"><rect x="0" y="8" width="26" height="14" fill="#FEF3C7"/><path d="M-3 9 L13 -4 L29 9Z" fill="#B91C1C"/><rect x="10" y="12" width="6" height="10" fill="#92400E"/></g></defs>
+<use href="#hs" transform="translate(95 160)"/><use href="#hs" transform="translate(270 158) scale(.9)"/><use href="#hs" transform="translate(305 168) scale(.75)"/>
+</svg>
+<div class="ttl"><h1 id="t">หน้าหลักหมู่บ้าน</h1><p id="s"></p></div>
+<div class="sign"><b id="sb">บ้าน</b><small id="ss"></small></div>
+</div>
 <div class="w" id="B"></div>
 <script>
 const C=window.HOME||{},esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const v=C.village?'หมู่บ้าน'+C.village:'หน้าหลักหมู่บ้าน';
+const v=C.village?'หมู่บ้าน'+C.village:'หน้าหลักหมู่บ้าน',moo=C.moo?'หมู่ที่ '+C.moo:'';
 document.title=v;
 document.getElementById('t').textContent=v;
-document.getElementById('s').textContent=[C.moo?'หมู่ '+C.moo:'',C.address||''].filter(Boolean).join(' ');
+document.getElementById('s').textContent='จัดการง่าย โปร่งใส เพื่อชุมชนของเรา';
+document.getElementById('sb').textContent=C.village?'บ้าน'+C.village:'หมู่บ้าน';
+document.getElementById('ss').textContent=[moo,C.address||''].filter(Boolean).join(' ');
 const apps=C.apps||[],links=C.links||[];
-// ทำสีขอบล่างของปุ่มให้เข้มกว่าสีปุ่ม
 const dk=c=>/^#[0-9a-f]{6}$/i.test(c)?'#'+[1,3,5].map(i=>Math.round(parseInt(c.substr(i,2),16)*.62).toString(16).padStart(2,'0')).join(''):'#134E4A';
-const btn=(x,color,go)=>`<a class="btn" style="--c:${esc(color)};--d:${dk(color)}" href="${esc(x.url)}"><span class="tp"><span class="ic" aria-hidden="true">${esc(x.icon||'📌')}</span><span><b>${esc(x.name)}</b>${x.desc?`<small>${esc(x.desc)}</small>`:''}</span></span><span class="go">${go} ›</span></a>`;
+const nm=n=>String(n).split(' / ').map(p=>`<span style="white-space:nowrap">${esc(p)}</span>`).join(' / ');
+const st=color=>`--c:${esc(color)};--d:${dk(color)}`;
+const tile=(x,color,go)=>`<a class="t" style="${st(color)}" href="${esc(x.url)}"><div class="ib" aria-hidden="true">${esc(x.icon||'📌')}</div><b>${nm(x.name)}</b><small>${esc(x.desc||'')}</small><span class="go">${go} ›</span></a>`;
+const wide=(x,color,go)=>`<a class="t wide" style="${st(color)}" href="${esc(x.url)}"><div class="ib" aria-hidden="true">${esc(x.icon||'📌')}</div><div class="tx"><b>${esc(x.name)}</b>${x.desc?`<small>${esc(x.desc)}</small>`:''}</div><span class="go">${go} ›</span></a>`;
 document.getElementById('B').innerHTML=
- (apps.length?'<h3>สำหรับผู้ใหญ่บ้านและเจ้าหน้าที่</h3>'+apps.map(a=>btn(a,a.color||'#0F766E','กดเข้าใช้งาน')).join(''):'')+
- (links.length?'<h3>สำหรับลูกบ้าน</h3>'+links.map(l=>btn(l,l.color||'#15803D','กดดูที่นี่')).join(''):'');
+ (apps.length?'<h3>สำหรับผู้ใหญ่บ้านและเจ้าหน้าที่</h3><div class="grid">'+apps.map(a=>tile(a,a.color||'#0F766E','เข้าใช้งาน')).join('')+'</div>':'')+
+ (links.length?'<h3>สำหรับลูกบ้าน</h3>'+links.map(l=>wide(l,l.color||'#15803D','กดดู')).join(''):'');
 </script></body></html>
